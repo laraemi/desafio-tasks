@@ -1,16 +1,15 @@
 # 📋 Sistema de Gerenciamento de Tarefas
 
-Um sistema para gerenciamento de tarefas, construído com Laravel 10 e Vue.js 3, utilizando as melhores práticas de desenvolvimento e arquitetura de software.
+Um sistema para gerenciamento de tarefas, construído com Laravel 10 e Vue.js 3.
 
 ## 🚀 Funcionalidades
 
-- ✨ Interface moderna e responsiva
-- 🔐 Autenticação segura com JWT
+- ✨ Interface responsiva
+- 🔐 Autenticação por token com Laravel Sanctum
 - 📱 CRUD completo de tarefas
 - 🎯 Gestão de status das tarefas
 - 👥 Multi-usuário com isolamento de dados
-- 🔄 Atualizações em tempo real
-- 🎨 Design moderno com Tailwind CSS
+- 🎨 Estilo com Tailwind CSS
 
 ## 🛠️ Tecnologias Utilizadas
 
@@ -18,15 +17,13 @@ Um sistema para gerenciamento de tarefas, construído com Laravel 10 e Vue.js 3,
 - Laravel 10
 - PHP 8.2
 - MySQL 8.0
-- JWT Authentication
+- Laravel Sanctum
 - RESTful API
 
 ### Frontend
 - Vue.js 3
-- JWT.
 - Tailwind CSS
 - Axios
-- Vue Router
 
 ### DevOps
 - Docker
@@ -57,11 +54,7 @@ cd desafio-tasks
 
 2. Configure as variáveis de ambiente:
 ```bash
-# Configure o backend
 cp backend/.env.example backend/.env
-
-# Configure o frontend
-cp frontend/.env.example frontend/.env
 ```
 
 3. Inicie os containers:
@@ -114,10 +107,10 @@ docker-compose exec frontend npm install
 
 ## 🔐 Autenticação
 
-O sistema utiliza JWT (JSON Web Tokens) para autenticação. Para fazer requisições autenticadas, inclua o token no header:
+O sistema usa tokens do Laravel Sanctum, devolvidos no cadastro e no login. Para fazer requisições autenticadas, inclua o token no header:
 
 ```
-Authorization: Bearer <insira otoken aqui>
+Authorization: Bearer <insira o token aqui>
 ```
 
 ## 🎨 Interface
@@ -126,13 +119,12 @@ Authorization: Bearer <insira otoken aqui>
 - Login/Registro
 - Dashboard de Tarefas
 - Formulário de Criação/Edição
-- Visualização Detalhada
 
 ### Recursos da Interface
-- Drag and Drop para atualização de status
-- Filtros e Ordenação
-- Temas Light/Dark
-- Responsividade
+- Status das tarefas identificado por cores
+- Edição na própria lista
+- Layout responsivo
+
 ## 🖼️ Imagens do Projeto
 
 ### 1. Tela de Login
@@ -158,8 +150,7 @@ desafio-tasks/
 │   └── tests/
 ├── frontend/              # Aplicação Vue.js
 │   ├── src/
-│   ├── public/
-│   └── components/
+│   └── public/
 ├── docker/                # Configurações Docker
 │   ├── nginx/
 │   └── php/
@@ -198,26 +189,12 @@ docker compose exec frontend npm run dev
 docker compose exec app php artisan test
 ```
 
-### Frontend
-```bash
-docker compose exec frontend npm run test
-```
-
-## 📈 Performance
-
-O sistema foi otimizado para:
-- Carregamento rápido
-- Cache eficiente
-- Queries otimizadas
-- Baixo consumo de recursos
-
 ## 🔒 Segurança
 
-- Proteção contra CSRF
-- Sanitização de inputs
-- Rate limiting
-- Validação de dados
-- Proteção contra XSS
+- Cada usuário só acessa as próprias tarefas
+- Senhas armazenadas com hash
+- Validação de dados na API
+- Rate limiting nas rotas da API
 
 ## 📝 Licença
 

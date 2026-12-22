@@ -41,14 +41,14 @@ class TaskController extends Controller
             return response()->json(['message' => 'Unauthorized'], 403);
         }
 
-        $request->validate([
+        $dados = $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'nullable|string',
             'status' => 'required|in:pendente,em andamento,concluída',
             'due_date' => 'required|date'
         ]);
 
-        $task->update($request->all());
+        $task->update($dados);
         return response()->json($task);
     }
 
